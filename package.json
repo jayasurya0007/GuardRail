@@ -1,0 +1,41 @@
+{
+  "name": "subledger",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "setup:topic": "node scripts/create-hedera-topic.mjs",
+    "bootstrap:hedera": "node scripts/bootstrap-hedera.mjs",
+    "mint:bloxchain": "node scripts/mint-bloxchain-account.mjs",
+    "whitelist:bloxchain": "node scripts/configure-bloxchain-whitelist.mjs",
+    "ens:sepolia": "node scripts/register-sepolia-ens.mjs",
+    "verify:setup": "node scripts/verify-setup.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.130",
+    "@bloxchain/contracts": "^1.4.0",
+    "@bloxchain/sdk": "^1.4.0",
+    "@hashgraph/hedera-agent-kit": "^4.1.0",
+    "@hashgraph/hedera-agent-kit-ai-sdk": "^2.0.0",
+    "@hiero-ledger/sdk": "^2.91.0",
+    "ai": "^7.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
