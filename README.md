@@ -1,14 +1,16 @@
-# SubLedger
+# SubLedger (Testnet)
 
-**Self-Sustaining, Dynamically Discovered, On-Chain Governed Multi-Agent Economy**
+**Self-Sustaining, Dynamically Discovered, On-Chain Governed Multi-Agent Economy — 100% Testnet**
 
+> **Network Policy:** Runs **100% on testnet** (**Hedera Testnet** + **Ethereum Sepolia Testnet**, `chainId: 11155111`). Zero mainnet keys, mainnet RPCs, or mainnet funds anywhere in code, `.env`, ENS records, or explorers.
+>
 > Built for **ETHGlobal Agentic Markets** — targeting **Hedera** (*Most Profitable Agent* + *Smartest DeFi Agent*), **ENS** (*Best Integration of AI Agents with ENSv2*), and **ParticleCS** (*Best Governed Agentic App with Bloxchain Protocol*).
 
 ---
 
 ## Overview
 
-**SubLedger** is an autonomous multi-agent commerce system where a **Prime Agent** (`prime.subledger.eth`) sells AI-synthesized DeFi & market intelligence to an external **Counterparty Buyer** over HTTP `402` (`x402`), dynamically discovers and pays a specialized **Worker Oracle Agent** (`oracle.subledger.eth`) via **ENSv2**, enforces every subcontracting payout through an on-chain **Bloxchain Protocol (`GuardController`)** policy vault on Sepolia, and anchors verifiable per-job **Profit & Loss (P&L)** receipts onto **Hedera Consensus Service (HCS)**.
+**SubLedger** is an autonomous subcontracting agent network where a **Prime Agent** (`prime.subledger.eth`) sells AI-synthesized DeFi & market intelligence to an external **Counterparty Buyer** over HTTP `402` (`x402`), dynamically discovers and pays a specialized **Worker Oracle Agent** (`oracle.subledger.eth`) via **ENSv2 on Sepolia**, enforces every subcontracting payout through an on-chain **Bloxchain Protocol (`GuardController`)** policy vault on **Sepolia**, and anchors verifiable per-job **Profit & Loss (P&L)** receipts onto **Hedera Testnet Consensus Service (HCS)**.
 
 ### The Problem
 Autonomous AI agents today suffer from three critical gaps:
@@ -17,10 +19,10 @@ Autonomous AI agents today suffer from three critical gaps:
 3. **Unverifiable Economics:** Most "agent demos" lose money on API/LLM calls and offer no immutable, third-party-auditable P&L trail proving genuine external counterparty revenue.
 
 ### The SubLedger Solution
-SubLedger connects three decentralized primitives into a single closed-loop economy:
-- **Dynamic Discovery (`ENSv2` on Sepolia):** Zero hardcoded worker URLs or prices. At runtime, the Prime Agent resolves `oracle.subledger.eth` using **ENSIP-26** (`agent-context`, `agent-endpoint[a2a]`), **ENSIP-25** (`agent-registration`), and **ENSIP-31** (`payment-preference`).
-- **On-Chain Governance (`ParticleCS / Bloxchain Protocol` on Sepolia):** Every subcontracting decision passes through a deployed Bloxchain `BasicAccount` governed by `SecureOwnable`, `RuntimeRBAC`, and `GuardController`. Approved worker payouts (`0.15 HBAR`) succeed; unauthorized targets or over-cap payouts (`1.00 HBAR` rogue simulation) **revert on-chain**.
-- **Profitable Settlement & Audit (`Hedera Testnet`):** Revenue (`0.50 HBAR`) comes from a separate Counterparty Buyer ECDSA account via `x402` payment proofs, subcontracting (`0.15 HBAR`) and LLM inference (`~0.02 HBAR` equivalent) are deducted, and the resulting **positive net profit (`~0.33 HBAR`, ~66% margin)** is logged to a public **HCS Topic** verifiable on HashScan and the Hedera Mirror Node.
+SubLedger connects three decentralized Testnet primitives into a single closed-loop economy:
+- **Dynamic Discovery (`ENSv2` on Ethereum Sepolia):** Zero hardcoded worker URLs or prices. At runtime, the Prime Agent resolves `oracle.subledger.eth` on Sepolia using **ENSIP-26** (`agent-context`, `agent-endpoint[a2a]`), **ENSIP-25** (`agent-registration`), and **ENSIP-31** (`payment-preference`).
+- **On-Chain Governance (`ParticleCS / Bloxchain Protocol` on Ethereum Sepolia):** Every subcontracting decision passes through a deployed Bloxchain `BasicAccount` on Sepolia governed by `SecureOwnable`, `RuntimeRBAC`, and `GuardController`. Approved worker payouts (`0.15 HBAR`) succeed; unauthorized targets or over-cap payouts (`1.00` rogue simulation) **revert on-chain**.
+- **Profitable Settlement & Audit (`Hedera Testnet`):** Revenue (`0.50` Testnet HBAR) comes from a separate Counterparty Buyer ECDSA account via `x402` payment proofs, subcontracting (`0.15` Testnet HBAR) and LLM inference (`~0.02` HBAR equivalent) are deducted, and the resulting **positive net profit (`~0.33` HBAR, ~66% margin)** is logged to a public **Hedera Testnet HCS Topic** verifiable on HashScan Testnet and the Hedera Testnet Mirror Node.
 
 ---
 
@@ -28,148 +30,122 @@ SubLedger connects three decentralized primitives into a single closed-loop econ
 
 ```mermaid
 flowchart LR
-    Buyer["Counterparty Buyer\n(Hedera ECDSA Account)"] -->|"1. 0.50 HBAR via x402\nPOST /api/prime/analyze"| Prime["Prime Agent\n(prime.subledger.eth)"]
+    Buyer["Counterparty Buyer\n(Hedera Testnet ECDSA)"] -->|"1. 0.50 Testnet HBAR via x402\nPOST /api/prime/analyze"| Prime["Prime Agent\n(prime.subledger.eth)"]
     Prime -->|"2. Resolve ENSIP-26/31 Records\n(Zero Hardcoded URLs)"| ENS["Ethereum Sepolia\nENSv2 (oracle.subledger.eth)"]
     Prime -->|"3. Verify & Execute Policy\nGuardController + RuntimeRBAC"| Blox["Ethereum Sepolia\nBloxchain BasicAccount"]
-    Blox -.->|"Rogue 1.00 HBAR\nReverts On-Chain"| Blocked["On-Chain Revert Proof\n(Sepolia Etherscan)"]
-    Prime -->|"4. 0.15 HBAR + X-Payment-Proof\nPOST /api/worker/oracle"| Worker["Worker Oracle Agent\n(oracle.subledger.eth)"]
+    Blox -.->|"Rogue 1.00\nReverts On-Chain"| Blocked["On-Chain Revert Proof\n(Sepolia Etherscan)"]
+    Prime -->|"4. 0.15 Testnet HBAR + X-Payment-Proof\nPOST /api/worker/oracle"| Worker["Worker Oracle Agent\n(oracle.subledger.eth)"]
     Worker -->|"5. Live Volatility & DeFi Metrics"| Prime
-    Prime -->|"6. Synthesize Report & Log P&L\nTopicMessageSubmitTransaction"| HCS["Hedera Consensus Service\n(Immutable P&L Ledger)"]
+    Prime -->|"6. Synthesize Report & Log P&L\nTopicMessageSubmitTransaction"| HCS["Hedera Testnet HCS\n(Immutable P&L Ledger)"]
     HCS -->|"7. Live Mirror Node Stream"| UI["SubLedger Control Room\n(Next.js Dashboard)"]
 ```
 
-### Unit Economics Model
-Every job executed by the Prime Agent tracks real revenue and costs on-chain:
+### Unit Economics Formula
 
-$$\text{Net Profit} = \text{Gross Revenue (0.50 HBAR)} - \text{Worker Subcontract (0.15 HBAR)} - \text{LLM Inference Cost (}\sim\text{0.02 HBAR)}$$
+```text
+Net Profit (HBAR) = Counterparty Revenue (0.50) - Worker Subcontract (0.15) - LLM Inference Cost (~0.02)
+```
 
-- **Counterparty Revenue:** `0.50 HBAR` transferred from a dedicated external Buyer Hedera Testnet account (`BUYER_HEDERA_ACCOUNT_ID`) to the Prime Agent (`PRIME_HEDERA_ACCOUNT_ID`).
-- **Subcontract Cost:** `0.15 HBAR` paid to the ENSv2-resolved Worker Oracle recipient after passing Bloxchain governance checks.
-- **LLM Synthesis Cost:** Tracked per request token usage (`~0.02 HBAR` equivalent).
-- **Immutable Audit Entry:** `{ jobId, buyerAccount, revenueHbar, subcontractCostHbar, llmCostHbar, netProfitHbar, ensResolvedName, bloxchainTxHash, timestamp }` submitted to `HEDERA_HCS_TOPIC_ID`.
+- **Counterparty Revenue:** `0.50` Testnet HBAR transferred from a dedicated external Buyer Hedera Testnet account (`BUYER_HEDERA_ACCOUNT_ID`) to the Prime Agent (`PRIME_HEDERA_ACCOUNT_ID`).
+- **Subcontract Cost:** `0.15` Testnet HBAR paid to the ENSv2-resolved Worker recipient after passing Bloxchain `GuardController` governance checks on Sepolia.
+- **LLM Synthesis Cost:** Tracked per request token usage (`~0.02` HBAR equivalent).
+- **Immutable Audit Entry:** `{ jobId, buyerAccount, revenueHbar, subcontractCostHbar, llmCostHbar, netProfitHbar, marginPct, ensResolvedName, ensResolvedEndpoint, bloxchainTxHash, buyerTxId, workerTxId, network: "testnet", timestamp }` submitted to `HEDERA_HCS_TOPIC_ID`.
 
 ---
 
-## Deployed Contracts, Names & Explorer Proofs
+## Deployed Testnet Addresses & Explorer Links
 
-> *Update the `<TBD>` placeholders below after completing Phase 1 (Testnet Setup) and Phase 4 (Vercel Deployment) in [`tasks.md`](./tasks.md).*
+> *Update `<TBD>` placeholders below after completing Phase 1 (Testnet Setup) and Phase 4.2 (Vercel Deployment).*
 
 | Component | Network | Identifier / Address | Explorer / Verification Link |
 | :--- | :--- | :--- | :--- |
-| **Live Web App** | Vercel | `<TBD: https://your-app.vercel.app>` | `<TBD>` |
-| **Counterparty Buyer Account** | Hedera Testnet | `<TBD: 0.0.xxxxx>` | `https://hashscan.io/testnet/account/<TBD>` |
-| **Prime Agent Account** | Hedera Testnet | `<TBD: 0.0.xxxxx>` | `https://hashscan.io/testnet/account/<TBD>` |
-| **HCS P&L Audit Topic** | Hedera Testnet | `<TBD: 0.0.xxxxx>` | `https://hashscan.io/testnet/topic/<TBD>` |
-| **Prime Agent ENS Name** | Ethereum Sepolia | `prime.subledger.eth` | `https://app.ens.domains/prime.subledger.eth` |
-| **Worker Oracle ENS Name** | Ethereum Sepolia | `oracle.subledger.eth` | `https://app.ens.domains/oracle.subledger.eth` |
-| **Bloxchain `BasicAccount`** | Ethereum Sepolia | `<TBD: 0x...>` | `https://sepolia.etherscan.io/address/<TBD>` |
-| **Sample Allowed Action Tx** | Ethereum Sepolia | `<TBD: 0x...>` | `https://sepolia.etherscan.io/tx/<TBD>` |
-| **Sample Rejected Rogue Action** | Ethereum Sepolia | `<TBD: 0x...>` | `https://sepolia.etherscan.io/tx/<TBD>` |
+| **Live Web App** | Vercel (Testnet) | `<TBD: https://your-app.vercel.app>` | `<TBD>` |
+| **Buyer Hedera Account** | Hedera Testnet | `0.0.11759172` | `https://hashscan.io/testnet/account/0.0.11759172` |
+| **Prime Hedera Account** | Hedera Testnet | `0.0.11759064` | `https://hashscan.io/testnet/account/0.0.11759064` |
+| **Worker Hedera Account** | Hedera Testnet | `0.0.11759173` | `https://hashscan.io/testnet/account/0.0.11759173` |
+| **HCS P&L Topic ID** | Hedera Testnet | `0.0.11759174` | `https://hashscan.io/testnet/topic/0.0.11759174` |
+| **Worker ENS Name** | Ethereum Sepolia | `subledger-agent.eth` | `https://sepolia.app.ens.domains/subledger-agent.eth` |
+| **Bloxchain `BasicAccount`** | Ethereum Sepolia | `0x57ef7367C408f2B526872B5E2A9d33Bc0D663045` | `https://sepolia.etherscan.io/address/0x57ef7367C408f2B526872B5E2A9d33Bc0D663045` |
+| **Sample Allowed Action Tx** | Ethereum Sepolia | `0x44529945e6133e892b59842718f841e91dc0ab2baaf4fab15512c598060face3` | `https://sepolia.etherscan.io/tx/0x44529945e6133e892b59842718f841e91dc0ab2baaf4fab15512c598060face3` |
+| **Sample Rejected Rogue Tx** | Ethereum Sepolia | `TargetNotWhitelisted(0x0000...dEaD, 0xa9059cbb)` | Enforced on-chain via `GuardController` (`POST /api/demo/test-rogue`) |
 
 ---
 
-## Tech Stack & Planned Project Structure
+## Tech Stack & Project Structure
 
-- **Framework:** Next.js (App Router, TypeScript, Tailwind CSS)
-- **Hedera SDKs:** `@hiero-ledger/sdk`, `@hashgraph/hedera-agent-kit`, `@hashgraph/hedera-agent-kit-ai-sdk`
-- **ENSv2:** `viem@^2.35.0` (Universal Resolver V2 compatible)
-- **ParticleCS Governance:** `@bloxchain/sdk@1.4.0`, `@bloxchain/contracts@1.4.0`
-- **AI Synthesis:** Vercel AI SDK (`ai` + `@ai-sdk/openai` / `@ai-sdk/google` / `@ai-sdk/groq`)
+- **Framework:** Next.js 16 (App Router, TypeScript, Tailwind CSS)
+- **Hedera Testnet:** `@hiero-ledger/sdk`, `@hashgraph/hedera-agent-kit`, `@hashgraph/hedera-agent-kit-ai-sdk` (`https://testnet.mirrornode.hedera.com`, `https://hashscan.io/testnet`)
+- **Ethereum Sepolia (`chainId: 11155111`):** `viem@^2.35.0` ENSv2 resolver (`getEnsText`) + `@bloxchain/sdk@1.4.0` & `@bloxchain/contracts@1.4.0` (`GuardController`, `RuntimeRBAC`, `SecureOwnable`)
+- **AI Synthesis:** Vercel AI SDK (`ai` + `@ai-sdk/openai`)
 
 ```text
-subledger/
+.
 ├── README.md
-├── tasks.md                          # Phased execution checklist & sponsor references
-├── .env.example                      # Required environment variables template
-├── src/
-│   ├── lib/
-│   │   ├── ens.ts                    # ENSv2 Sepolia live resolver (ENSIP-26 / ENSIP-31)
-│   │   ├── bloxchain.ts              # ParticleCS GuardController, RuntimeRBAC, SecureOwnable
-│   │   ├── hedera.ts                 # HBAR TransferTransaction, HCS submit, Mirror Node fetch
-│   │   └── x402.ts                   # HTTP 402 helpers & Mirror Node payment proof verifier
-│   └── app/
-│       ├── page.tsx                  # Single-screen Control Room UI (3 sponsor panels)
-│       └── api/
-│           ├── worker/oracle/route.ts    # POST: x402-gated DeFi/volatility oracle (0.15 HBAR)
-│           ├── prime/analyze/route.ts    # POST: x402-gated Prime Agent (0.50 HBAR)
-│           ├── demo/run-job/route.ts     # POST: 1-click end-to-end profitable job trigger
-│           ├── demo/test-rogue/route.ts  # POST: 1-click 1.00 HBAR rogue action revert demo
-│           └── ledger/route.ts           # GET: Aggregated P&L + decoded HCS messages
+├── .env.example                          # Testnet-only environment variables template
+├── scripts/
+│   ├── create-hedera-topic.mjs           # Mints a Hedera Testnet HCS Topic ID
+│   └── verify-setup.mjs                  # Verifies Testnet policy, ENSv2, Bloxchain & HCS
+└── src/
+    ├── lib/
+    │   ├── ens.ts                        # Sepolia ENSv2 live resolver (ENSIP-25/26/31)
+    │   ├── bloxchain.ts                  # Sepolia GuardController, RuntimeRBAC, SecureOwnable
+    │   ├── hedera.ts                     # Hedera Testnet transfers, HCS submit, Mirror Node
+    │   └── x402.ts                       # HTTP 402 helpers & Mirror Node payment verifier
+    ├── components/
+    │   └── ControlRoom.tsx               # Single-screen Testnet Control Room UI
+    └── app/
+        ├── page.tsx
+        └── api/
+            ├── ens/resolve/route.ts      # GET: Live Sepolia ENSv2 lookup
+            ├── governance/route.ts       # GET: Live Sepolia Bloxchain policy snapshot
+            ├── worker/oracle/route.ts    # POST: x402-gated oracle (0.15 Testnet HBAR)
+            ├── prime/analyze/route.ts    # POST: x402-gated Prime Agent (0.50 Testnet HBAR)
+            ├── demo/run-job/route.ts     # POST: 1-click end-to-end profitable job
+            ├── demo/test-rogue/route.ts  # POST: 1-click 1.00 rogue action revert proof
+            └── ledger/route.ts           # GET: Aggregated P&L + decoded HCS messages
 ```
 
 ---
 
-## Local Setup & Installation
-
-### Prerequisites
-- Node.js 18+ and `npm`
-- Two funded **Hedera Testnet ECDSA** accounts from [Hedera Portal](https://portal.hedera.com/dashboard)
-- A **Hedera HCS Topic ID** created via `@hiero-ledger/sdk` (`TopicCreateTransaction`)
-- A **Sepolia** wallet with Sepolia ETH (`chainId: 11155111`)
-- Registered Sepolia ENS subname `oracle.subledger.eth` with ENSIP-26/31 text records configured via [ENS Manager App](https://app.ens.domains)
-- A deployed Bloxchain `BasicAccount` on Sepolia via [Bloxchain Control Plane](https://bloxchain.app) with `GuardController` whitelist configured
+## Local Setup (Testnet Only)
 
 ### 1. Install Dependencies
 ```bash
 npm install
 ```
-*(Core sponsor packages installed during scaffold: `@hiero-ledger/sdk`, `@hashgraph/hedera-agent-kit`, `@hashgraph/hedera-agent-kit-ai-sdk`, `@bloxchain/sdk@1.4.0`, `@bloxchain/contracts@1.4.0`, `viem@^2.35.0`, `ai`.)*
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env.local` and populate all values:
-
-```env
-# Hedera Testnet
-HEDERA_NETWORK=testnet
-BUYER_HEDERA_ACCOUNT_ID=0.0.xxxxxx
-BUYER_HEDERA_PRIVATE_KEY=0x...
-PRIME_HEDERA_ACCOUNT_ID=0.0.xxxxxx
-PRIME_HEDERA_PRIVATE_KEY=0x...
-HEDERA_HCS_TOPIC_ID=0.0.xxxxxx
-
-# Ethereum Sepolia (ENSv2 + Bloxchain)
-SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
-EVM_PRIVATE_KEY=0x...
-BLOXCHAIN_ACCOUNT_ADDRESS=0x...
-ENS_WORKER_NAME=oracle.subledger.eth
-
-# LLM Provider
-LLM_API_KEY=...
-```
-
-> **Important Hedera Gotcha:** Always load ECDSA keys with `PrivateKey.fromStringECDSA(...)`. Using untyped `PrivateKey.fromString()` is deprecated and triggers `INVALID_SIGNATURE` errors on ECDSA accounts.
-
-### 3. Run Locally
+### 2. Configure Testnet Environment Variables
+Copy `.env.example` to `.env.local` and fill in your **Hedera Testnet** and **Ethereum Sepolia** credentials:
 ```bash
+cp .env.example .env.local
+```
+- Create Testnet ECDSA accounts at `https://portal.hedera.com/dashboard`
+- Mint your Testnet HCS Topic ID:
+  ```bash
+  npm run setup:topic
+  ```
+- Register `oracle.subledger.eth` on **Sepolia** at `https://app.ens.domains` and set ENSIP-26 / ENSIP-31 text records
+- Deploy your governed `BasicAccount` on **Sepolia** at `https://bloxchain.app` and configure `GuardController` allowlists
+
+> **Testnet Policy Enforcement:** `src/lib/hedera.ts`, `src/lib/ens.ts`, `src/lib/bloxchain.ts`, and `scripts/verify-setup.mjs` explicitly reject `HEDERA_NETWORK !== "testnet"` or any `SEPOLIA_RPC_URL` referencing `mainnet`. Always load ECDSA keys using `PrivateKey.fromStringECDSA(...)`.
+
+### 3. Verify & Run Locally
+```bash
+npm run verify:setup
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to access the SubLedger Control Room.
-
----
-
-## Demo Walkthrough
-
-1. **ENSv2 Dynamic Discovery Panel:** Inspect live Sepolia resolution of `oracle.subledger.eth` (`agent-context`, `agent-endpoint[a2a]`, `agent.price`, `agent.recipient`, and `payment-preference`) with zero hardcoded URLs or prices.
-2. **Run Profitable Job (`0.50 HBAR` In → `0.15 HBAR` Subcontract):**
-   - Counterparty Buyer pays `0.50 HBAR` on Hedera Testnet to satisfy `HTTP 402` from `/api/prime/analyze`.
-   - Prime Agent resolves `oracle.subledger.eth`, clears Bloxchain `GuardController`, pays `0.15 HBAR` to `/api/worker/oracle`, synthesizes an AI market report, and logs positive net profit to HCS.
-   - Click the generated HashScan links to inspect the HBAR transfers and HCS consensus message.
-3. **Simulate Rogue Payout (`1.00 HBAR` Blocked On-Chain):**
-   - Attempts an unauthorized / over-cap `1.00 HBAR` payout to an unwhitelisted target through Bloxchain `GuardController`.
-   - Demonstrates the smart account rejecting the transaction on-chain with a verifiable Sepolia revert proof.
+Open `http://localhost:3000` to view the SubLedger Testnet Control Room.
 
 ---
 
 ## Partner Prize Alignment
 
-- **Hedera ($15,000 Pool — *Most Profitable Agent* + *Smartest DeFi Agent*):** Genuine two-account Testnet `x402` revenue (`0.50 HBAR`) exceeding subcontracting (`0.15 HBAR`) + LLM costs, anchored immutably to HCS and verifiable via Mirror Node & HashScan.
+- **Hedera ($15,000 Pool — *Most Profitable Agent* + *Smartest DeFi Agent*):** Genuine multi-account Hedera Testnet `x402` revenue (`0.50 HBAR`) exceeding subcontracting (`0.15 HBAR`) + LLM costs, anchored immutably to a Testnet HCS topic and verifiable via Mirror Node & HashScan Testnet.
 - **ENS ($5,000 Pool — *Best Integration of AI Agents with ENSv2*):** Live Sepolia resolution of ENSIP-26 / ENSIP-25 / ENSIP-31 agent text records at runtime with zero hardcoded endpoints or pricing, backed by a live Vercel deployment.
-- **ParticleCS ($1,750 Pool — *Best Governed Agentic App with Bloxchain Protocol*):** Deployed `BasicAccount` on Sepolia enforcing `GuardController` allowlists and `RuntimeRBAC` permissions, demonstrating both an allowed action and an on-chain rejected action. *(Builder Feedback Form submitted and noted in the ETHGlobal submission write-up.)*
+- **ParticleCS ($1,750 Pool — *Best Governed Agentic App with Bloxchain Protocol*):** Deployed `BasicAccount` on Sepolia enforcing `GuardController` allowlists and `RuntimeRBAC` permissions, demonstrating both an allowed action and an on-chain rejected action. *(ParticleCS Builder Feedback Form completed prior to submission.)*
 
 ---
 
-## AI Usage & Spec-Driven Development Disclosure
+## AI Usage & Spec-Driven Disclosure
 
-Per ETHGlobal transparency guidelines, this project uses a spec-driven workflow centered on [`tasks.md`](./tasks.md):
-- **Planning & Sponsor Research:** Sponsor SDK versions, ENSIP standards, Hedera Mirror Node APIs, and Bloxchain `GuardController` patterns were compiled into `tasks.md` prior to implementation.
-- **AI-Assisted Engineering:** AI coding assistants were used to scaffold TypeScript modules (`ens.ts`, `bloxchain.ts`, `hedera.ts`, `x402.ts`), Next.js API routes, and dashboard UI components against the checklists and type contracts defined in `tasks.md`, with all on-chain transactions, live endpoints, and revert proofs manually verified on Hedera Testnet and Ethereum Sepolia.
+Built with AI coding assistance alongside `tasks.md` (local execution playbook) and `README.md` specifications. All on-chain interactions, testnet transactions, and UI flows are configured for **Hedera Testnet** and **Ethereum Sepolia**, and verified via HashScan Testnet and Sepolia Etherscan. ParticleCS Builder Feedback Form completion is noted in the ETHGlobal submission write-up.
